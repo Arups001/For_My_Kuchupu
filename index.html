@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Kuchupu ❤️</title>
+    <style>
+        :root {
+            --bg-gradient: radial-gradient(circle at 50% 50%, #fff0f3 0%, #ffcbd7 100%);
+            --text-color: #7a1b30;
+            --glass-bg: rgba(255, 235, 240, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        /* Ambient Glowing Bokeh Background */
+        .hearts-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .heart-particle {
+            position: absolute;
+            bottom: -10%;
+            filter: drop-shadow(0 0 8px rgba(255, 77, 109, 0.3));
+            animation: floatUp 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) translateX(0) scale(0.6) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.7; }
+            80% { opacity: 0.7; }
+            100% { transform: translateY(-115vh) translateX(80px) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        /* Main Container Framework */
+        .main-stage {
+            position: relative;
+            width: 100%;
+            max-width: 430px;
+            height: 520px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        /* Frosted Premium Glassmorphism Dialogue Box */
+        .dialogue-box {
+            background: var(--glass-bg);
+            border-radius: 28px;
+            padding: 22px;
+            width: 90%;
+            min-height: 95px;
+            box-shadow: 0 16px 40px rgba(157, 42, 66, 0.08), 
+                        inset 0 1px 3px rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(-20px) scale(0.95);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: absolute;
+            top: 30px;
+        }
+
+        .dialogue-box.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .text {
+            font-size: 1.15rem;
+            color: var(--text-color);
+            font-weight: 600;
+            line-height: 1.5;
+            text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Premium Floating Trigger Button */
+        .start-btn {
+            background: linear-gradient(135deg, #ff6b8b 0%, #ff4b72 100%);
+            color: white;
+            border: none;
+            padding: 18px 48px;
+            font-size: 1.35rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 75, 114, 0.35),
+                        inset 0 -4px 0px rgba(0,0,0,0.1);
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 50;
+            position: absolute;
+            letter-spacing: 0.5px;
+        }
+        .start-btn:hover { transform: scale(1.05) translateY(-2px); box-shadow: 0 14px 35px rgba(255, 75, 114, 0.45); }
+        .start-btn:active { transform: scale(0.96) translateY(1px); }
+
+        /* Structural Bear Container Workspace */
+        .bear-container {
+            position: absolute;
+            bottom: 30px;
+            width: 200px;
+            height: 220px;
+            opacity: 0;
+            transform-origin: bottom center;
+            pointer-events: none;
+            transition: opacity 0.5s;
+        }
+
+        /* ANIMATION RUNTIMES */
+
+        /* 1. Walk Cycle Engine */
+        .bear-walking-active {
+            opacity: 1;
+            animation: walkInToCenter 4.5s forwards linear;
+        }
+        .bear-walking-active #leftLeg {
+            animation: alternateStep 0.26s infinite alternate ease-in-out;
+        }
+        .bear-walking-active #rightLeg {
+            animation: alternateStep 0.26s infinite alternate-reverse ease-in-out;
+        }
+        .bear-walking-active #bearBodyStructure {
+            animation: bodyWaddle 0.26s infinite alternate ease-in-out;
+        }
+
+        @keyframes walkInToCenter {
+            0% { transform: translateX(-320px); }
+            100% { transform: translateX(0px); }
+        }
+        @keyframes alternateStep {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-12px) rotate(8deg); }
+        }
+        @keyframes bodyWaddle {
+            0% { transform: rotate(-3.5deg) translateY(0); }
+            100% { transform: rotate(3.5deg) translateY(-3px); }
+        }
+
+        /* Default hidden state for flowers behind back while walking */
+        #flowers {
+            opacity: 0;
+            transform: scale(0.5) translateY(20px);
+            transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* State where flowers appear directly into his arms */
+        .reveal-flowers-in-arms #flowers {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* 2. Reaching Out Presenting Arms Gesture */
+        .present-flowers-gesture #giftGroup {
+            animation: reachOutAndOffer 0.9s forwards cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        @keyframes reachOutAndOffer {
+            0% { transform: scale(1) translateY(0); }
+            100% { transform: scale(1.2) translateY(-22px); }
+        }
+
+        /* Interactive Taking Bouquet Transition */
+        .take-flowers-away #flowers {
+            animation: flowersFadingOut 0.9s forwards ease-in-out;
+            pointer-events: none;
+        }
+        .take-flowers-away #arms {
+            animation: pullArmsBack 0.8s forwards cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        @keyframes flowersFadingOut {
+            0% { transform: scale(1.2) translateY(-22px); filter: blur(0px); opacity: 1; }
+            100% { transform: scale(0.7) translateY(-85px); filter: blur(4px); opacity: 0; }
+        }
+        @keyframes pullArmsBack {
+            0% { transform: scale(1.2) translateY(-22px); }
+            100% { transform: scale(1) translateY(0); }
+        }
+
+        /* 3. Immersive 3D Leaning Screen Kiss Dynamic */
+        .leaning-kiss-gesture {
+            animation: leanIntoScreen 1.6s forwards ease-in-out;
+        }
+
+        @keyframes leanIntoScreen {
+            0% { transform: scale(1) translateY(0) rotateX(0deg); filter: drop-shadow(0 10px 15px rgba(0,0,0,0.06)); }
+            35% { transform: scale(1.45) translateY(-25px) rotateX(15deg); filter: drop-shadow(0 25px 35px rgba(255, 75, 114, 0.15)); } 
+            75% { transform: scale(1.45) translateY(-25px) rotateX(15deg); filter: drop-shadow(0 25px 35px rgba(255, 75, 114, 0.15)); }
+            100% { transform: scale(1) translateY(0) rotateX(0deg); filter: drop-shadow(0 10px 15px rgba(0,0,0,0.06)); } 
+        }
+
+        /* SVG Layout Core Settings */
+        .bear-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+        .blush { fill: url(#blushGlow); opacity: 0.7; }
+        
+        #leftLeg, #rightLeg { transform-origin: center top; }
+        #bearBodyStructure { transform-origin: bottom center; }
+        
+        #giftGroup { transform-origin: center 80px; }
+        #flowers { transform-origin: center 78px; }
+
+        /* Romantic Cinematic Kiss Explosion Element */
+        .kiss-blast-heart {
+            position: absolute;
+            color: #ff3366;
+            font-size: 60px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100;
+            top: 25%;
+            left: 36%;
+            filter: drop-shadow(0 0 15px rgba(255, 51, 102, 0.6));
+        }
+        .kiss-blast-active {
+            animation: screenExplodeKiss 1.4s forwards cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        @keyframes screenExplodeKiss {
+            0% { transform: scale(0.1) translateY(30px) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: scale(3.2) translateY(-220px) rotate(15deg); opacity: 0; filter: blur(2px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Floating Background Particles -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="main-stage">
+        
+        <!-- Active Dialogue Bubble -->
+        <div class="dialogue-box" id="dialogueBox">
+            <p class="text" id="dialogueText">Look who is here... ❤️</p>
+        </div>
+
+        <!-- Master Trigger Button -->
+        <button class="start-btn" id="startBtn" onclick="triggerBearTimeline()">Click Here ❤️</button>
+
+        <!-- Vector Bear Framework -->
+        <div class="bear-container" id="bearFrame">
+            <svg class="bear-svg" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <!-- Premium 3D Claymorphism Gradient Maps -->
+                    <linearGradient id="bearSkin" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="70%" stop-color="#fff5f6"/>
+                        <stop offset="100%" stop-color="#e3cfd3"/>
+                    </linearGradient>
+                    <linearGradient id="stomachPatch" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#fff3f5"/>
+                        <stop offset="100%" stop-color="#ffdee4"/>
+                    </linearGradient>
+                    <radialGradient id="blushGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#ff99b4" stop-opacity="1"/>
+                        <stop offset="100%" stop-color="#ff99b4" stop-opacity="0"/>
+                    </radialGradient>
+                    <!-- Luxury Rose Gradient Layout Map -->
+                    <linearGradient id="roseGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ff4d79"/>
+                        <stop offset="60%" stop-color="#ff003c"/>
+                        <stop offset="100%" stop-color="#9e0024"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Legs Assembly -->
+                <g id="legs">
+                    <circle id="leftLeg" cx="34" cy="106" r="11" fill="url(#bearSkin)" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.08))" />
+                    <circle id="rightLeg" cx="66" cy="106" r="11" fill="url(#bearSkin)" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.08))" />
+                </g>
+
+                <!-- Core Body Framework -->
+                <g id="bearBodyStructure">
+                    <!-- Ears with Inner Depth -->
+                    <circle cx="24" cy="24" r="12.5" fill="url(#bearSkin)" />
+                    <circle cx="24" cy="24" r="7" fill="#ffccd7" opacity="0.8" />
+                    <circle cx="76" cy="24" r="12.5" fill="url(#bearSkin)" />
+                    <circle cx="76" cy="24" r="7" fill="#ffccd7" opacity="0.8" />
+                    
+                    <!-- Torso -->
+                    <ellipse cx="50" cy="80" rx="33" ry="29" fill="url(#bearSkin)" filter="drop-shadow(0 6px 12px rgba(0,0,0,0.05))" />
+                    <ellipse cx="50" cy="82" rx="20" ry="16" fill="url(#stomachPatch)" />
+                    
+                    <!-- Rounded Head -->
+                    <circle cx="50" cy="50" r="31" fill="url(#bearSkin)" filter="drop-shadow(0 8px 16px rgba(0,0,0,0.06))" />
+                    
+                    <!-- Soft Blush -->
+                    <circle class="blush" cx="27" cy="58" r="7" />
+                    <circle class="blush" cx="73" cy="58" r="7" />
+
+                    <!-- Deep Highlight Eyes -->
+                    <circle id="leftEye" cx="39" cy="48" r="3.5" fill="#1f2d3d" />
+                    <circle id="rightEye" cx="61" cy="48" r="3.5" fill="#1f2d3d" />
+
+                    <!-- Snout & Reactive Mouth -->
+                    <g id="snoutArea">
+                        <ellipse cx="50" cy="57" rx="7.5" ry="5.5" fill="#fffcfd" />
+                        <polygon points="47.5,53.5 52.5,53.5 50,55.5" fill="#1f2d3d" />
+                        <path id="mouth" d="M 46.5 56 Q 50 58.5 53.5 56" stroke="#1f2d3d" stroke-width="1.75" fill="none" stroke-linecap="round" />
+                    </g>
+
+                    <!-- Presenting System Group -->
+                    <g id="giftGroup">
+                        <!-- Upright Luxury Rose Bouquet -->
+                        <g id="flowers">
+                            <!-- Stems -->
+                            <path d="M 44 76 L 48 93 M 50 74 L 50 94 M 56 76 L 52 93" stroke="#2d8a4e" stroke-width="3" stroke-linecap="round" />
+                            <!-- Rose Left -->
+                            <circle cx="41" cy="67" r="9" fill="url(#roseGrad)" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.15))" />
+                            <path d="M 38 67 Q 41 63 44 67" stroke="#ff8fa3" stroke-width="1" fill="none" />
+                            <!-- Rose Center -->
+                            <circle cx="50" cy="60" r="10.5" fill="url(#roseGrad)" filter="drop-shadow(0 3px 6px rgba(0,0,0,0.18))" />
+                            <path d="M 46 60 Q 50 55 54 60" stroke="#ff8fa3" stroke-width="1.25" fill="none" />
+                            <!-- Rose Right -->
+                            <circle cx="59" cy="67" r="9" fill="url(#roseGrad)" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.15))" />
+                            <path d="M 56 67 Q 59 63 62 67" stroke="#ff8fa3" stroke-width="1" fill="none" />
+                        </g>
+
+                        <!-- Shaded Arm Mechanics wrapping over the stems -->
+                        <g id="arms">
+                            <circle cx="38" cy="84" r="8.5" fill="url(#bearSkin)" filter="drop-shadow(-2px 2px 4px rgba(0,0,0,0.1))" />
+                            <circle cx="62" cy="84" r="8.5" fill="url(#bearSkin)" filter="drop-shadow(2px 2px 4px rgba(0,0,0,0.1))" />
+                        </g>
+                    </g>
+
+                </g>
+            </svg>
+            <!-- Realist Glowing Heart Emitter Output -->
+            <div class="kiss-blast-heart" id="kissBlast">❤️</div>
+        </div>
+
+    </div>
+
+    <script>
+        // High-fidelity Background Particles Generation Engine
+        const heartsBg = document.getElementById('heartsBg');
+        const particlePool = ['❤️', '💖', '✨', '🌸', '💕', '🌷'];
+        for (let i = 0; i < 24; i++) {
+            const node = document.createElement('div');
+            node.classList.add('heart-particle');
+            node.innerText = particlePool[Math.floor(Math.random() * particlePool.length)];
+            node.style.left = Math.random() * 100 + '%';
+            node.style.animationDelay = Math.random() * 7 + 's';
+            node.style.fontSize = (Math.random() * 18 + 14) + 'px';
+            heartsBg.appendChild(node);
+        }
+
+        const startBtn = document.getElementById('startBtn');
+        const bearFrame = document.getElementById('bearFrame');
+        const dialogueBox = document.getElementById('dialogueBox');
+        const dialogueText = document.getElementById('dialogueText');
+        const kissBlast = document.getElementById('kissBlast');
+
+        function triggerBearTimeline() {
+            startBtn.style.display = 'none';
+            dialogueBox.classList.add('show');
+            dialogueText.innerHTML = "<i>Look! Someone is running to you...</i> 🏃‍♂️";
+            bearFrame.classList.add('bear-walking-active');
+
+            // Steps cleanly to center axis (hidden flowers behind back initially)
+            setTimeout(() => {
+                bearFrame.classList.remove('bear-walking-active');
+                bearFrame.style.opacity = "1";
+                bearFrame.style.transform = "translateX(0px)";
+                runDialogueSequence();
+            }, 4500);
+        }
+
+        function runDialogueSequence() {
+            // STEP 1: Text reveal first (Mouth smiles, flowers hidden)
+            dialogueText.style.opacity = 0;
+            setTimeout(() => {
+                dialogueText.innerHTML = "I see that you are sad my girl. and that's why i brought some flowers for you";
+                dialogueText.style.opacity = 1;
+                
+                // NEW ADJUSTMENT: Bring flowers out to arms FIRST right as he mentions them
+                setTimeout(() => {
+                    bearFrame.classList.add('reveal-flowers-in-arms');
+                }, 1400);
+
+                // Then immediately stretch arms forward to reach out and offer them
+                setTimeout(() => {
+                    bearFrame.classList.add('present-flowers-gesture');
+                }, 1900);
+
+                // Hand-off sequence: bouquet ascends away while arms retract perfectly
+                setTimeout(() => {
+                    bearFrame.classList.remove('present-flowers-gesture');
+                    bearFrame.classList.add('take-flowers-away');
+                }, 5400);
+
+            }, 400);
+
+            // STEP 2: Comfort line statement execution
+            setTimeout(() => {
+                dialogueText.style.opacity = 0;
+                setTimeout(() => {
+                    dialogueText.innerHTML = "Don't worry my kuchupu, your bor will fix everything.";
+                    dialogueText.style.opacity = 1;
+                }, 400);
+            }, 8200);
+
+            // STEP 3: Realist Pout Kiss & 3D Tilt Emitter Trigger
+            setTimeout(() => {
+                // Morph normal smile vector path into an explicit realistic kiss pout
+                const mouthNode = document.getElementById('mouth');
+                mouthNode.setAttribute('d', 'M 48.5 57.5 A 1.75 1.75 0 1 1 51.5 57.5');
+                mouthNode.style.fill = "#1f2d3d";
+                
+                // Active 3D perspective pitch zoom leaning transition
+                bearFrame.classList.add('leaning-kiss-gesture');
+                
+                dialogueText.style.opacity = 0;
+                setTimeout(() => {
+                    dialogueText.innerHTML = "<i>*MUUUAAAHHH!*</i> 😘";
+                    dialogueText.style.opacity = 1;
+                    
+                    // Release glowing love heart blast element
+                    kissBlast.classList.add('kiss-blast-active');
+                }, 350);
+            }, 13400);
+
+            // STEP 4: Finale Love Statement Display Matrix
+            setTimeout(() => {
+                // Return mouth path line back into standard loving smile
+                const mouthNode = document.getElementById('mouth');
+                mouthNode.setAttribute('d', 'M 46.5 55 Q 50 60 53.5 55');
+                mouthNode.style.fill = "none"; 
+                
+                dialogueText.style.opacity = 0;
+                setTimeout(() => {
+                    dialogueText.innerHTML = "I LOVE YOU VERY MUCH MY KUCHUPU ❤️";
+                    dialogueText.style.opacity = 1;
+                }, 400);
+            }, 17200);
+        }
+    </script>
+</body>
+</html>
